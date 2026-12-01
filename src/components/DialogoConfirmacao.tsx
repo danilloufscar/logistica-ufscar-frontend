@@ -7,7 +7,7 @@ const Dialogo = styled.dialog`
   padding: 24px;
   border: 1px solid ${({ theme }) => theme.colors.borda};
   border-radius: ${({ theme }) => theme.radius.cartao};
-  background: ${({ theme }) => theme.colors.branco};
+  background: ${({ theme }) => theme.colors.superficie};
   color: ${({ theme }) => theme.colors.texto};
   &::backdrop { background: rgb(26 29 33 / 45%); }
   h2 { font-size: ${({ theme }) => theme.font.subtitulo.size}; font-weight: ${({ theme }) => theme.font.subtitulo.weight}; }

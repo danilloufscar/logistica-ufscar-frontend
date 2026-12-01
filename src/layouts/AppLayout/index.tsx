@@ -1,3 +1,4 @@
+import { Icon } from '@/components/Icon'
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import { navigationItems } from '@/routes/navigation'
@@ -15,7 +16,7 @@ export function AppLayout() {
     <S.Shell>
       <S.SkipLink href="#conteudo">Ir para o conteúdo</S.SkipLink>
       <S.Sidebar>
-        <S.Brand><strong>SGLU</strong><p>Logística UFSCar</p></S.Brand>
+        <S.Brand><S.BrandMark><Icon name="/produtos" size={25} /></S.BrandMark><div><strong>SGLU<span> /</span></strong><p>Logística UFSCar</p></div></S.Brand>
         <S.MenuButton type="button" aria-controls="menu-principal" aria-expanded={menuAberto}
           onClick={() => setMenuAberto((aberto) => !aberto)}>
           {menuAberto ? 'Fechar menu' : 'Abrir menu'}
@@ -24,19 +25,24 @@ export function AppLayout() {
           <ul>
             {navigationItems.filter((item) => !item.perfis || item.perfis.includes(usuario.perfil)).map((item) => (
               <li key={item.nome}>
+                {item.caminho === "/" && <S.GroupLabel>Visão geral</S.GroupLabel>}
+                {item.caminho === (usuario.perfil === "ADMINISTRADOR" ? "/usuarios" : "/clientes") && <S.GroupLabel>Cadastros</S.GroupLabel>}
+                {item.caminho === "/estoque/entradas" && <S.GroupLabel>Operações</S.GroupLabel>}
+                {item.caminho === "/relatorios" && <S.GroupLabel>Análise</S.GroupLabel>}
                 {item.caminho ? (
                   <S.MenuLink to={item.caminho} end={item.caminho === '/' || item.caminho === '/estoque'} onClick={() => setMenuAberto(false)}>
-                    {item.nome}
+                    <Icon name={item.caminho} />{item.nome}
                   </S.MenuLink>
                 ) : <S.FutureItem aria-disabled="true">{item.nome}<small>Em breve</small></S.FutureItem>}
               </li>
             ))}
           </ul>
         </S.Navigation>
+        <S.SidebarFooter>GESTÃO LOGÍSTICA<br /><span>Do estoque à entrega.</span></S.SidebarFooter>
       </S.Sidebar>
       <S.Workspace>
         <S.Header>
-          <div><strong>{usuario.nome}</strong><p>{usuario.perfil === 'ADMINISTRADOR' ? 'Administrador' : 'Operador'}</p></div>
+          <S.Account><S.Avatar aria-hidden="true">{usuario.nome.slice(0, 1).toUpperCase()}</S.Avatar><div><strong>{usuario.nome}</strong><p>{usuario.perfil === 'ADMINISTRADOR' ? 'Administrador' : 'Operador'}</p></div></S.Account>
           <S.ExitButton type="button" onClick={() => dispatch(sair())}>Sair</S.ExitButton>
         </S.Header>
         <S.Main id="conteudo" tabIndex={-1}><Outlet /></S.Main>

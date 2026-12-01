@@ -5,7 +5,7 @@ export const Screen = styled.main`
   display: grid;
   place-items: center;
   padding: 32px 20px;
-  background: ${({ theme }) => theme.colors.fundo};
+  background: radial-gradient(ellipse at 20% 0%, #482413 0%, transparent 55%), ${({ theme }) => theme.colors.fundo};
 `
 
 export const Content = styled.div`
@@ -28,13 +28,14 @@ export const BrandIcon = styled.div`
   height: 48px;
   margin: 0 auto 12px;
   border-radius: ${({ theme }) => theme.radius.cartao};
-  color: ${({ theme }) => theme.colors.branco};
+  color: ${({ theme }) => theme.colors.sobreDestaque};
   background: ${({ theme }) => theme.colors.destaque};
 `
 
 export const Card = styled.section`
   padding: 32px;
-  background: ${({ theme }) => theme.colors.branco};
+  box-shadow: 0 24px 80px rgb(0 0 0 / 25%);
+  background: ${({ theme }) => theme.colors.superficie};
   border: 1px solid ${({ theme }) => theme.colors.borda};
   border-radius: ${({ theme }) => theme.radius.cartao};
 
@@ -73,7 +74,7 @@ export const Input = styled.input`
   padding: 11px 12px;
   border: 1px solid ${({ theme }) => theme.colors.bordaCampo};
   border-radius: ${({ theme }) => theme.radius.campo};
-  background: ${({ theme }) => theme.colors.branco};
+  background: ${({ theme }) => theme.colors.superficie};
   color: ${({ theme }) => theme.colors.texto};
 
   &[aria-invalid='true'] { border-color: ${({ theme }) => theme.colors.obrigatorio}; }
@@ -118,7 +119,7 @@ export const SubmitButton = styled.button`
   border: 0;
   border-radius: ${({ theme }) => theme.radius.campo};
   background: ${({ theme }) => theme.colors.destaque};
-  color: ${({ theme }) => theme.colors.branco};
+  color: ${({ theme }) => theme.colors.sobreDestaque};
   font-weight: 600;
   cursor: pointer;
 
