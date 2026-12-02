@@ -3,7 +3,7 @@ import { theme } from '@/styles/theme'
 
 export const Container = styled.main`
   min-height: 100vh;
-  background: ${theme.colors.branco};
+  background: ${theme.colors.fundo};
   color: ${theme.colors.texto};
   font-family: ${theme.font.family};
   padding: 48px 16px;
@@ -17,6 +17,9 @@ export const Conteudo = styled.div`
 `
 
 export const Topo = styled.header`
+  border-top: 3px solid ${theme.colors.destaque};
+  padding-top: 24px;
+  &::before { content: "SGLU / ACOMPANHAMENTO"; display: block; color: ${theme.colors.destaque}; letter-spacing: .14em; font-size: 11px; font-weight: 600; margin-bottom: 24px; }
   h1 {
     margin: 0;
     font-size: ${theme.font.titulo.size};
@@ -58,7 +61,7 @@ export const Cartao = styled.section`
   padding: 28px;
   border: 1px solid ${theme.colors.borda};
   border-radius: ${theme.radius.cartao};
-  background: ${theme.colors.branco};
+  background: ${theme.colors.fundo};
   h2 { margin: 28px 0 20px; font-size: ${theme.font.texto.size}; font-weight: ${theme.font.textoForte.weight}; }
   @media (max-width: 600px) { padding: 20px; }
 `

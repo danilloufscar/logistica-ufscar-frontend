@@ -16,7 +16,8 @@ export const Oculto = styled.span`${ocultoVisualmente}`
 
 export const cartao = css`
   min-width: 0;
-  background: ${({ theme }) => theme.colors.branco};
+  box-shadow: inset 0 1px rgb(255 255 255 / 3%), 0 8px 24px rgb(0 0 0 / 12%);
+  background: ${({ theme }) => theme.colors.superficie};
   border: 1px solid ${({ theme }) => theme.colors.borda};
   border-radius: ${({ theme }) => theme.radius.cartao};
 `
@@ -58,7 +59,7 @@ const botao = css`
   padding: 11px 18px;
   border: 1px solid ${({ theme }) => theme.colors.bordaCampo};
   border-radius: ${({ theme }) => theme.radius.campo};
-  background: ${({ theme }) => theme.colors.branco};
+  background: ${({ theme }) => theme.colors.superficie};
   color: ${({ theme }) => theme.colors.texto};
   font-weight: 600;
   text-decoration: none;
@@ -70,8 +71,8 @@ const botao = css`
 const botaoPrimario = css`
   border-color: ${({ theme }) => theme.colors.destaque};
   background: ${({ theme }) => theme.colors.destaque};
-  color: ${({ theme }) => theme.colors.branco};
-  &:hover:not(:disabled) { background: ${({ theme }) => theme.colors.destaqueHover}; color: ${({ theme }) => theme.colors.branco}; }
+  color: ${({ theme }) => theme.colors.sobreDestaque};
+  &:hover:not(:disabled) { background: ${({ theme }) => theme.colors.destaqueHover}; color: ${({ theme }) => theme.colors.sobreDestaque}; }
 `
 
 export const Button = styled.button`${botao}`
@@ -83,8 +84,8 @@ export const DangerButton = styled.button`
   ${botao}
   border-color: ${({ theme }) => theme.colors.obrigatorio};
   background: ${({ theme }) => theme.colors.obrigatorio};
-  color: ${({ theme }) => theme.colors.branco};
-  &:hover:not(:disabled) { background: ${({ theme }) => theme.status.ATRASADO.texto}; color: ${({ theme }) => theme.colors.branco}; }
+  color: ${({ theme }) => theme.colors.sobreDestaque};
+  &:hover:not(:disabled) { background: ${({ theme }) => theme.status.ATRASADO.texto}; color: ${({ theme }) => theme.colors.sobreDestaque}; }
 `
 
 /** Link com aparência de botão, para navegação (por exemplo, "Novo pedido"). */
@@ -124,11 +125,12 @@ export const Field = styled.div`
   input, select, textarea {
     width: 100%;
     min-width: 0;
+  box-shadow: inset 0 1px rgb(255 255 255 / 3%), 0 8px 24px rgb(0 0 0 / 12%);
     min-height: ${({ theme }) => theme.size.controle};
     padding: 11px 12px;
     border: 1px solid ${({ theme }) => theme.colors.bordaCampo};
     border-radius: ${({ theme }) => theme.radius.campo};
-    background-color: ${({ theme }) => theme.colors.branco};
+    background-color: ${({ theme }) => theme.colors.sobreDestaque};
     color: ${({ theme }) => theme.colors.texto};
   }
   select {

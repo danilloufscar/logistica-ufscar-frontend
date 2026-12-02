@@ -25,10 +25,10 @@ export const PrimaryLink = styled(Link)`
   padding: 12px 18px;
   border-radius: ${({ theme }) => theme.radius.campo};
   background: ${({ theme }) => theme.colors.destaque};
-  color: ${({ theme }) => theme.colors.branco};
+  color: ${({ theme }) => theme.colors.sobreDestaque};
   text-decoration: none;
   font-weight: 600;
-  &:hover { background: ${({ theme }) => theme.colors.destaqueHover}; color: ${({ theme }) => theme.colors.branco}; }
+  &:hover { background: ${({ theme }) => theme.colors.destaqueHover}; color: ${({ theme }) => theme.colors.sobreDestaque}; }
 `
 
 export const Button = styled.button`
@@ -36,7 +36,7 @@ export const Button = styled.button`
   padding: 11px 18px;
   border: 1px solid ${({ theme }) => theme.colors.bordaCampo};
   border-radius: ${({ theme }) => theme.radius.campo};
-  background: ${({ theme }) => theme.colors.branco};
+  background: ${({ theme }) => theme.colors.superficie};
   color: ${({ theme }) => theme.colors.texto};
   font-weight: 600;
   cursor: pointer;
@@ -47,7 +47,7 @@ export const Button = styled.button`
 export const PrimaryButton = styled(Button)`
   border-color: ${({ theme }) => theme.colors.destaque};
   background: ${({ theme }) => theme.colors.destaque};
-  color: ${({ theme }) => theme.colors.branco};
+  color: ${({ theme }) => theme.colors.sobreDestaque};
   &:hover:not(:disabled) { background: ${({ theme }) => theme.colors.destaqueHover}; }
 `
 
@@ -55,7 +55,7 @@ export const ListPanel = styled.div`
   margin-top: 28px;
   border: 1px solid ${({ theme }) => theme.colors.borda};
   border-radius: ${({ theme }) => theme.radius.cartao};
-  background: ${({ theme }) => theme.colors.branco};
+  background: ${({ theme }) => theme.colors.superficie};
   overflow: hidden;
 `
 
@@ -95,7 +95,7 @@ export const FormPanel = styled.div`
   max-width: 760px;
   margin-top: 28px;
   padding: 28px;
-  background: ${({ theme }) => theme.colors.branco};
+  background: ${({ theme }) => theme.colors.superficie};
   border: 1px solid ${({ theme }) => theme.colors.borda};
   border-radius: ${({ theme }) => theme.radius.cartao};
   @media (max-width: 600px) { padding: 20px; }
@@ -117,7 +117,7 @@ export const Field = styled.div`
     padding: 11px 12px;
     border: 1px solid ${({ theme }) => theme.colors.bordaCampo};
     border-radius: ${({ theme }) => theme.radius.campo};
-    background: ${({ theme }) => theme.colors.branco};
+    background: ${({ theme }) => theme.colors.superficie};
     color: ${({ theme }) => theme.colors.texto};
   }
   input[aria-invalid='true'], select[aria-invalid='true'] { border-color: ${({ theme }) => theme.colors.obrigatorio}; }

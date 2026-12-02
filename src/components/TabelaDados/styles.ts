@@ -49,9 +49,10 @@ export const Table = styled.table`
     line-height: 1.45;
     overflow-wrap: anywhere;
   }
+  tbody tr:hover { background: ${({ theme }) => theme.colors.fundoHover}; }
   tbody th { font-weight: ${({ theme }) => theme.font.textoForte.weight}; }
   tbody tr[data-alerta] {
-    background: color-mix(in srgb, ${({ theme }) => theme.status.ATRASADO.fundo} 45%, ${({ theme }) => theme.colors.branco});
+    background: color-mix(in srgb, ${({ theme }) => theme.status.ATRASADO.fundo} 45%, ${({ theme }) => theme.colors.superficie});
   }
   [data-alinhamento='direita'] { text-align: right; font-variant-numeric: tabular-nums; }
   [data-quebra='nunca'] { white-space: nowrap; }

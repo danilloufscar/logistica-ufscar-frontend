@@ -37,7 +37,7 @@ export const Marcador = styled.span<{ $situacao: SituacaoEtapa }>`
   border-radius: 50%;
   border: 1.5px solid ${({ theme, $situacao }) => corDoMarcador(theme, $situacao)};
   background: ${({ theme, $situacao }) =>
-    $situacao === 'pendente' || $situacao === 'proximo' ? theme.colors.branco : corDoMarcador(theme, $situacao)};
+    $situacao === 'pendente' || $situacao === 'proximo' ? theme.colors.superficie : corDoMarcador(theme, $situacao)};
 `
 
 function corDoMarcador(theme: DefaultTheme, situacao: SituacaoEtapa) {
