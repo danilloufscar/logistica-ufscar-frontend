@@ -47,7 +47,7 @@ export function AcompanhamentoPage() {
         document.title = codigoUrl ? `Pedido ${codigoUrl.toUpperCase()} | Logística UFSCar` : 'Onde está meu pedido? | Logística UFSCar'
     }, [codigoUrl])
 
-    const { dados, carregando, erro, ultimaAtualizacao, atualizandoEmSegundoPlano, recarregarManualmente } = useAcompanhamentoPolling(codigoUrl)
+    const { dados, carregando, erro, naoEncontrado, ultimaAtualizacao, atualizandoEmSegundoPlano, recarregarManualmente } = useAcompanhamentoPolling(codigoUrl)
 
     function aoBuscar(e: React.FormEvent) {
         e.preventDefault()
@@ -76,7 +76,16 @@ export function AcompanhamentoPage() {
                     </div>
                 </S.FormBusca>
 
-                {erro && <S.AvisoErro role="alert">{erro}{dados && " Exibindo os últimos dados recebidos."}</S.AvisoErro>}<Button onClick={recarregarManualmente} disabled={!codigoUrl || carregando || atualizandoEmSegundoPlano}>Atualizar acompanhamento</Button>
+                {erro && (
+                    <S.AvisoErro role="alert">
+                        <span>{erro}{dados && ' Exibindo os últimos dados recebidos.'}</span>
+                        {!naoEncontrado && (
+                            <Button type="button" onClick={recarregarManualmente} disabled={carregando || atualizandoEmSegundoPlano}>
+                                Tentar novamente
+                            </Button>
+                        )}
+                    </S.AvisoErro>
+                )}
 
                 {dados && (
                     <S.Cartao aria-label={`Pedido ${dados.codigo}`}>

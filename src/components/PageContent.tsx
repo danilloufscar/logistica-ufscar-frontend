@@ -12,6 +12,6 @@ export const Panel = styled.div`
   padding: 28px;
   border: 1px solid ${({ theme }) => theme.colors.borda};
   border-radius: ${({ theme }) => theme.radius.cartao};
-  background: ${({ theme }) => theme.colors.superficie};
+  background: ${({ theme }) => theme.colors.branco};
   @media (max-width: 760px) { padding: 22px; }
 `

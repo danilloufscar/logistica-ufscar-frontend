@@ -5,6 +5,7 @@ import { useConsulta } from '@/hooks/useConsulta'
 import { cadastrarCliente, erroDeCadastroCliente, listarClientes } from '@/services/clienteService'
 import type { CadastroCliente, Cliente } from '@/types/cliente'
 import { TabelaDados, type Coluna } from '@/components/TabelaDados'
+import { aplicarMascaraTelefone, telefoneCompleto } from '@/utils/telefone'
 import * as S from './styles'
 
 const COLUNAS: readonly Coluna<Cliente>[] = [
@@ -45,6 +46,11 @@ function FormularioCliente({ aoCadastrar }: { aoCadastrar: () => void }) {
     mensagemSucesso: 'Cliente cadastrado com sucesso.',
     aoCadastrar,
   })
+  // A máscara formata o campo antes de o react-hook-form ler o valor, que já é guardado formatado.
+  const { onChange: registrarTelefone, ...campoTelefone } = register('telefone', {
+    required: 'Informe o telefone.',
+    validate: (valor) => telefoneCompleto(valor) || 'Informe o telefone com DDD: (xx) xxxxx-xxxx ou (xx) xxxx-xxxx.',
+  })
 
   return (
     <S.FormCard aria-labelledby="novo-cliente-titulo">
@@ -65,13 +71,14 @@ function FormularioCliente({ aoCadastrar }: { aoCadastrar: () => void }) {
           </S.Field>
           <S.Field>
             <label htmlFor="cliente-telefone">Telefone<S.Obrigatorio aria-hidden="true"> *</S.Obrigatorio></label>
-            <input id="cliente-telefone" type="tel" placeholder="(15) 0000-0000" autoComplete="off" aria-required="true"
-              aria-invalid={Boolean(errors.telefone)} aria-describedby={errors.telefone ? 'cliente-telefone-erro' : undefined}
-              {...register('telefone', {
-                setValueAs: (valor: string) => valor.trim(),
-                required: 'Informe o telefone.',
-                maxLength: { value: 30, message: 'O telefone deve ter até 30 caracteres.' },
-              })} />
+            <input id="cliente-telefone" type="tel" placeholder="(xx) xxxxx-xxxx" autoComplete="off" aria-required="true"
+              aria-invalid={Boolean(errors.telefone)}
+              aria-describedby={errors.telefone ? 'cliente-telefone-erro' : undefined}
+              {...campoTelefone}
+              onChange={(evento) => {
+                aplicarMascaraTelefone(evento.target)
+                return registrarTelefone(evento)
+              }} />
             {errors.telefone && <S.ErrorText id="cliente-telefone-erro" role="alert">{errors.telefone.message}</S.ErrorText>}
           </S.Field>
           <S.Field>

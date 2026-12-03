@@ -37,7 +37,7 @@ export const Aba = styled.button`
   padding: 6px 16px;
   border: 1px solid ${({ theme }) => theme.colors.bordaCampo};
   border-radius: ${({ theme }) => theme.radius.pilula};
-  background: ${({ theme }) => theme.colors.superficie};
+  background: ${({ theme }) => theme.colors.branco};
   color: ${({ theme }) => theme.colors.texto};
   font-weight: 600;
   cursor: pointer;
@@ -45,7 +45,7 @@ export const Aba = styled.button`
   &[aria-pressed='true'] {
     border-color: ${({ theme }) => theme.colors.destaque};
     background: ${({ theme }) => theme.colors.destaque};
-    color: ${({ theme }) => theme.colors.sobreDestaque};
+    color: ${({ theme }) => theme.colors.branco};
   }
 `
 
